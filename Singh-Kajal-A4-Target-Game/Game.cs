@@ -10,14 +10,35 @@ namespace MohawkGame2D
     /// </summary>
     public class Game
     {
-        /// <summary>
-        ///     Setup runs once before the game loop begins.
-        /// </summary>
+       
+        Target target1 = new Target();
+
+        Target target2 = new Target();
+
+        Target[] targets = new Target[3];
+
         public void Setup()
         {
             Window.SetSize(800, 600);
             Window.SetTitle("Target Practice!");
 
+            target1.SetUp();
+
+            target1.y = 100;
+
+            target2.SetUp();
+
+            target2.y = 350;
+
+            for (int i = 0; i < targets.Length; i++)
+            {
+
+                targets[i] = new Target();
+
+                targets[i].SetUp();
+                targets[i].y = 100 + 15 * i; 
+
+            }
 
 
         }
@@ -31,7 +52,18 @@ namespace MohawkGame2D
             Window.ClearBackground(Color.OffWhite);
 
 
+            for (int i = 0; i < targets.Length; i++)
+            {
 
+                targets[i].Update();
+                
+
+            }
+
+
+            //target1.Update();
+
+            //target2.Update();
 
         }
     }
