@@ -36,7 +36,7 @@ namespace MohawkGame2D
                 targets[i] = new Target();
 
                 targets[i].SetUp();
-                targets[i].y = 100 + 15 * i; 
+                targets[i].y = 50 + 195 * i; 
 
             }
 

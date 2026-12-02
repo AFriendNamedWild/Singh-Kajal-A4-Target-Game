@@ -1,4 +1,5 @@
-﻿using System.Numerics;
+﻿using System.Data;
+using System.Numerics;
 using System.Runtime.Intrinsics.X86;
 
 namespace MohawkGame2D
@@ -27,7 +28,7 @@ namespace MohawkGame2D
 
             Draw.FillColor = Color.Blue;
 
-            Draw.Rectangle(x,y,100,100);
+            Draw.Rectangle(x,y,130,100);
 
            
 
@@ -39,10 +40,18 @@ namespace MohawkGame2D
 
             //Collisions here
 
+            if (Input.GetMouseX() > x && Input.GetMouseX() < x + 130 && Input.GetMouseY() > y && Input.GetMouseY() < y + 100)
+    
+            {
 
+                Draw.FillColor= Color.Red;
+            }
+            else
+            {
+                Draw.FillColor = Color.Blue;
+            }
 
-
-
+            Draw.Rectangle(x, y, 130, 100);
 
 
 
