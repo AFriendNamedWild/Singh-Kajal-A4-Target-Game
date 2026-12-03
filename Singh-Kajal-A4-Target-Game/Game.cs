@@ -10,25 +10,18 @@ namespace MohawkGame2D
     /// </summary>
     public class Game
     {
-       
-        Target target1 = new Target();
+           Target[] targets = new Target[100];
 
-        Target target2 = new Target();
+           int score = 0;
 
-        Target[] targets = new Target[3];
+
 
         public void Setup()
         {
             Window.SetSize(800, 600);
             Window.SetTitle("Target Practice!");
 
-            target1.SetUp();
-
-            target1.y = 100;
-
-            target2.SetUp();
-
-            target2.y = 350;
+        
 
             for (int i = 0; i < targets.Length; i++)
             {
@@ -36,7 +29,10 @@ namespace MohawkGame2D
                 targets[i] = new Target();
 
                 targets[i].SetUp();
-                targets[i].y = 50 + 195 * i; 
+              
+                targets[i].y = 50 + 150 * (i % 4); 
+
+
 
             }
 
@@ -51,19 +47,26 @@ namespace MohawkGame2D
 
             Window.ClearBackground(Color.OffWhite);
 
+            Text.Draw("Score " + score .ToString(), new Vector2());
+
+
 
             for (int i = 0; i < targets.Length; i++)
             {
 
                 targets[i].Update();
-                
 
+                if (targets[i].clicked == true)
+                {
+                     score = score + 1;
+                    targets[i].clicked = false;
+
+                }
             }
 
 
-            //target1.Update();
 
-            //target2.Update();
+
 
         }
     }
